@@ -1,0 +1,26 @@
+agent:
+  name: "Coding Agent"
+  max_iterations: 25
+  recursion_limit: 50
+
+llm:
+  temperature: 0.1
+  streaming: true
+
+tools:
+  shell:
+    enabled: true
+    timeout_seconds: 30
+    blocked_commands:
+      - "rm -rf"
+      - "del /f"
+      - "format"
+      - "shutdown"
+      - "reboot"
+  file:
+    max_read_lines: 500
+    max_file_size_kb: 512
+
+langsmith:
+  enabled: true
+  project: "coding-agent-learning"
